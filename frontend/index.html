@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSentinel | Threat Intelligence</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">C</div>
+            <div>
+                <h2>CyberSentinel</h2>
+                <span>THREAT INTELLIGENCE</span>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <a href="#" class="nav-link active">▦ Dashboard</a>
+            <a href="#scanner" class="nav-link">⌕ URL Scanner</a>
+            <a href="#history" class="nav-link">◷ Scan History</a>
+            <a href="#analytics" class="nav-link">▥ Analytics</a>
+            <a href="#reports" class="nav-link">▤ Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                System Operational
+            </div>
+            <p>CyberSentinel v1.0</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Security / Dashboard</p>
+                <h1>Security Overview</h1>
+                <p class="subtitle">Monitor threats and protect your digital environment.</p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="live-status">● LIVE MONITORING</span>
+                <div class="avatar">LE</div>
+            </div>
+        </header>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total URLs Scanned</p>
+                <h2 id="totalScans">1,284</h2>
+                <span class="stat-note">Demo dashboard data</span>
+            </div>
+
+            <div class="stat-card danger">
+                <p>Suspicious URLs</p>
+                <h2 id="suspiciousCount">186</h2>
+                <span class="stat-note">Demo dashboard data</span>
+            </div>
+
+            <div class="stat-card warning">
+                <p>Threats Detected</p>
+                <h2 id="threatCount">92</h2>
+                <span class="stat-note">Demo dashboard data</span>
+            </div>
+
+            <div class="stat-card success">
+                <p>Safe Classifications</p>
+                <h2 id="safeCount">1,098</h2>
+                <span class="stat-note">Demo dashboard data</span>
+            </div>
+
+        </section>
+
+        <!-- URL Scanner -->
+        <section class="panel scanner-panel" id="scanner">
+
+            <div class="section-heading">
+                <div>
+                    <h2>URL Threat Scanner</h2>
+                    <p>Analyze a URL for suspicious indicators.</p>
+                </div>
+                <span class="scanner-badge">AI ANALYSIS</span>
+            </div>
+
+            <form id="scanForm">
+                <div class="input-group">
+                    <span>⌕</span>
+                    <input
+                        type="url"
+                        id="urlInput"
+                        placeholder="Enter a URL, e.g. https://example.com"
+                        required
+                    >
+                    <button type="submit" id="scanButton">Analyze URL →</button>
+                </div>
+            </form>
+
+            <div id="scanResult" class="scan-result" aria-live="polite">
+                Enter a URL to begin a demonstration analysis.
+            </div>
+
+            <p class="input-hint">
+                Use example.com or another harmless test URL.
+                This frontend demo does not contact or verify the website.
+            </p>
+
+        </section>
+
+        <!-- Analytics -->
+        <section class="analytics-grid" id="analytics">
+
+            <div class="panel chart-panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>Threat Activity</h2>
+                        <p>Illustrative weekly security activity</p>
+                    </div>
+                    <span class="chart-label">LAST 7 DAYS</span>
+                </div>
+
+                <canvas id="threatChart"></canvas>
+            </div>
+
+            <div class="panel distribution-panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>URL Distribution</h2>
+                        <p>Illustrative classification data</p>
+                    </div>
+                </div>
+
+                <canvas id="distributionChart"></canvas>
+
+                <div class="legend">
+                    <span><i class="safe-dot"></i> Safe</span>
+                    <span><i class="danger-dot"></i> Suspicious</span>
+                    <span><i class="warning-dot"></i> High risk</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Scan History -->
+        <section class="panel history-panel" id="history">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Scan History</h2>
+                    <p>Latest demonstration records</p>
+                </div>
+                <button class="secondary-button" id="clearHistory">Clear History</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>URL</th>
+                            <th>Classification</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTable">
+                        <tr>
+                            <td>https://example.com</td>
+                            <td><span class="badge safe">Safe demo</span></td>
+                            <td>Demo record</td>
+                        </tr>
+                        <tr>
+                            <td>https://sample.test</td>
+                            <td><span class="badge warning">Unverified</span></td>
+                            <td>Demo record</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer>
+            CyberSentinel © 2026 | Educational Cybersecurity Project
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>
